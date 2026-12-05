@@ -46,16 +46,16 @@ const PASSWORD_MESSAGE = `আসসালামু আলাইকুম {name},
 
 // ---- Print type catalogue (single source of truth for every file card) ----
 const PRINT_TYPES = [
-  { value:"B&W Single (2.5 tk/page)",        min:2.5, max:7,  unit:'page',  mode:'single' },
-  { value:"B&W Both Side (4 tk/sheet)",    min:4, max:15, unit:'sheet', mode:'both'   },
-  { value:"Color Single (3.5 tk/page)",      min:3.5, max:8,  unit:'page',  mode:'single' },
-  { value:"Color Both Side (6 tk/sheet)",  min:6, max:17, unit:'sheet', mode:'both'   },
+  { value:"B&W Single (2.5 tk/page)",        min:2.5, max:5,  unit:'page',  mode:'single' },
+  { value:"B&W Both Side (4 tk/sheet)",    min:4, max:11, unit:'sheet', mode:'both'   },
+  { value:"Color Single (3.5 tk/page)",      min:3.5, max:6,  unit:'page',  mode:'single' },
+  { value:"Color Both Side (6 tk/sheet)",  min:6, max:13, unit:'sheet', mode:'both'   },
   { value:"Passport Photo Print (5 tk/copy)", min:5, max:5, unit:'copy', mode:'flat'  },
 ];
 
 // ---- কভার পেজ: দাম (প্রতি কপি) ও ড্রাইভের ফাইল ----
 // একই ফাইল সাদা-কালো ও রঙিন দুটোতেই যায়। লিংক বদলাতে শুধু ' ' এর ভেতরের লেখা বদলান।
-const COVER_COLORS = { 'B&W': 2.30, 'Color': 3.30 };
+const COVER_COLORS = { 'B&W': 2.00, 'Color': 3.00 };
 const COVER_FILES = {
   'CSE': {
     'Lab Report': 'https://drive.google.com/file/d/1DX58I6uMuY1355btUQa9Az_rNAAJ3dBN/view?usp=drive_link',
