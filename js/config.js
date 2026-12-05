@@ -46,9 +46,9 @@ const PASSWORD_MESSAGE = `আসসালামু আলাইকুম {name},
 
 // ---- Print type catalogue (single source of truth for every file card) ----
 const PRINT_TYPES = [
-  { value:"B&W Single (2.5 tk/page)",        min:2.5, max:5,  unit:'page',  mode:'single' },
+  { value:"B&W Single (2.5 tk/page)",        min:2.5, max:2.5,  unit:'page',  mode:'single' },
   { value:"B&W Both Side (4 tk/sheet)",    min:4, max:11, unit:'sheet', mode:'both'   },
-  { value:"Color Single (3.5 tk/page)",      min:3.5, max:6,  unit:'page',  mode:'single' },
+  { value:"Color Single (3.5 tk/page)",      min:3.5, max:5,  unit:'page',  mode:'single' },
   { value:"Color Both Side (6 tk/sheet)",  min:6, max:13, unit:'sheet', mode:'both'   },
   { value:"Passport Photo Print (5 tk/copy)", min:5, max:5, unit:'copy', mode:'flat'  },
 ];
