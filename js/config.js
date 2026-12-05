@@ -59,14 +59,14 @@ const COVER_COLORS = { 'B&W': 2.30, 'Color': 3.30 };
 const COVER_FILES = {
   'CSE': {
     'Lab Report': 'https://drive.google.com/file/d/1DX58I6uMuY1355btUQa9Az_rNAAJ3dBN/view?usp=drive_link',
-    'Assignment': 'https://drive.google.com/file/d/1IQY7ffomWZ-zNF5T3cAqtjnCJJdl6FSv/view?usp=drive_link',
+    'Assignment': 'https://drive.google.com/file/d/1lIlepNDt7tzCLns96fXJ76bMmjf3EbgO/view?usp=drive_link',
   },
   'EEE': {
     'Lab Report': 'https://drive.google.com/file/d/15WA4BiEPITZSTQORmCao49SGp41cb0rV/view?usp=drive_link',
     'Assignment': 'https://drive.google.com/file/d/15WA4BiEPITZSTQORmCao49SGp41cb0rV/view?usp=drive_link',
   },
   'Civil': {
-    'Lab Report': 'https://drive.google.com/file/d/1AGnlUyVqMs_DS0-t4Ff7ille3eE5OWoO/view?usp=drive_link',
-    'Assignment': 'https://drive.google.com/file/d/1AGnlUyVqMs_DS0-t4Ff7ille3eE5OWoO/view?usp=drive_link',
+    'Lab Report': 'https://drive.google.com/file/d/1lIlepNDt7tzCLns96fXJ76bMmjf3EbgO/view?usp=drive_link',
+    'Assignment': 'https://drive.google.com/file/d/1lIlepNDt7tzCLns96fXJ76bMmjf3EbgO/view?usp=drive_link',
   },
 };
