@@ -223,3 +223,9 @@ input:focus, select:focus{border-color:var(--gold-2);}
   #list-passwords{display:grid; grid-template-columns:1fr 1fr; gap:0 12px;}
   #list-passwords > .loading, #list-passwords > .empty{grid-column:1 / -1;}
 }
+
+/* প্রিন্টার চালু/বন্ধ */
+.shopbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;}
+.shopbar small{display:block; font-size:12px; color:var(--text-lo); margin-top:2px;}
+.shopbar.closed{border:1px solid #c0392b;}
+.shopbar button{white-space:nowrap;}

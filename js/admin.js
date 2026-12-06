@@ -44,7 +44,30 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 }));
 
 /* ---------- Render ---------- */
+let shopSaving = false;
+function renderShop(){
+  const c = !!D.shopClosed;
+  $('shopBar').classList.toggle('closed', c);
+  $('shopState').textContent = c ? '🔴 প্রিন্টার বন্ধ' : '🟢 প্রিন্টার চালু';
+  $('shopHint').textContent = c ? 'কাস্টমার অর্ডার দিতে পারছে না' : 'কাস্টমার অর্ডার দিতে পারছে';
+  $('shopBtn').textContent = c ? 'চালু করুন' : 'বন্ধ করুন';
+  $('shopBtn').disabled = shopSaving;
+}
+$('shopBtn').addEventListener('click', async () => {
+  if (shopSaving) return;
+  const close = !D.shopClosed;
+  if (!confirm(close ? 'প্রিন্টার বন্ধ করবেন? কাস্টমাররা নতুন অর্ডার দিতে পারবে না।' : 'প্রিন্টার চালু করবেন? কাস্টমাররা আবার অর্ডার দিতে পারবে।')) return;
+  shopSaving = true; renderShop();
+  try{
+    const r = await api({action: 'setShop', closed: close});
+    if (r.status === 'ok'){ D = r.data; renderAll(); }
+    else alert(r.message || 'সমস্যা হয়েছে');
+  }catch(e){ alert('সংযোগে সমস্যা হয়েছে'); }
+  shopSaving = false; renderShop();
+});
+
 function renderAll(){
+  renderShop();
   $('updTime').textContent = 'আপডেট: ' + D.updated;
   renderSummary();
   renderPending();
