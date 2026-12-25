@@ -97,6 +97,11 @@ function applySession(){
   document.getElementById('shopClosed').classList.toggle('hidden', !shopIsClosed);
   orderGrid.classList.toggle('locked', !s || shopIsClosed);
   orderGrid.inert = !s || shopIsClosed;
+  // ছাড় বদলালে সিলেক্টের লেখার দামও বদলায় (value একই থাকে)
+  filesList.querySelectorAll('select option[value]').forEach(o => {
+    const pt = PRINT_TYPES.find(p => p.value === o.value);
+    if (pt) o.textContent = discLabel(pt.value);
+  });
   recalcAll();
 }
 
@@ -202,6 +207,7 @@ submitBtn.addEventListener('click', async () => {
     phone: normPhone(phoneText),
     amountPaid: getAmountPaid(),
     totalBill: currentTotal.toFixed(2),
+    discountPct: discountPct(),
     files: filesData.map((e, i) => ({
       printType: e.printType,
       copies: e.copies,
@@ -235,6 +241,14 @@ submitBtn.addEventListener('click', async () => {
       shopIsClosed = true; applySession();
       submitBtn.textContent = 'Submit Order →';
       setStatus('error', 'Our printer is currently closed. Ordering is paused. Please try again later.');
+    } else if (result.code === 'DISCOUNT_CHANGED') {
+      const cur = getSession();
+      if (cur) saveSession({token: cur.token, name: cur.name, phone: cur.phone, discount: result.discount});
+      lastOrder = { body: '', id: '' };
+      orderGrid.inert = false;
+      applySession();
+      submitBtn.textContent = 'Submit Order →';
+      setStatus('error', result.message || 'আপনার ছাড় বদলেছে। দাম নতুন করে দেখানো হয়েছে, আবার সাবমিট করুন।');
     } else if (result.code === 'BAD_SESSION' || result.code === 'LOGIN_REQUIRED') {
       clearSession(); custNameInput.value = '';
       applySession();
