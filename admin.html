@@ -1,14 +1,228 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrintMe</title>
-<link rel="canonical" href="https://printme.storiqo.com/">
-<script>location.replace('https://printme.storiqo.com/shop');</script>
-<meta http-equiv="refresh" content="0; url=https://printme.storiqo.com/shop">
-<meta name="theme-color" content="#FF5A36">
-<link rel="icon" href="/images/logo.svg"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FF5A36;font:600 18px/1.5 system-ui,sans-serif}a{color:#1b1715;padding:24px;text-align:center;text-decoration:none}img{display:block;width:150px;margin:0 auto 22px}b{display:inline-block;margin-top:18px;background:#1b1715;color:#fff;border-radius:18px;padding:13px 26px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Hall Printing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/statement.css">
+<link rel="stylesheet" href="css/lglogin.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1730">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hall Printing">
 </head>
-<body><a href="https://printme.storiqo.com/shop"><img src="/images/logo.svg" alt="">Send a file. Pick up the print.<br><b>Open PrintMe</b></a></body>
+<body class="has-menu">
+
+<!-- ============ LOGIN (নতুন ডিজাইন) ============ -->
+<div class="adlogin" id="loginView">
+  <!-- (menu.js এগুলো খোঁজে; নতুন ডিজাইনে মেনু দেখানো হয় না) -->
+  <button class="menu-btn" id="siteMenuBtn" aria-label="মেনু" hidden><span></span></button>
+  <div class="drawer-shade" id="siteDrawerShade"></div>
+  <nav class="drawer" id="siteDrawer"></nav>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="lg-printer" viewBox="0 0 48 50"><path d="M11 3q0-2 2-2h22q2 0 2 2v11h-5V6H16v8h-5zM6 15h36q5 0 5 5v14q0 3-4 3h-4l-2-7H11l-2 7H5q-4 0-4-3V20q0-5 5-5z"/><path d="M13 33h22l3 14q0 2-2 2H12q-2 0-2-2zm3 4-1 8h18l-1-8z"/><circle cx="39" cy="22" r="2.5" fill="#fff"/></symbol>
+  </svg>
+  <header class="lgbar">
+    <a class="lgbrand" href="./"><svg><use href="#lg-printer"/></svg>Hall Printing Service</a>
+    <a class="lgadmin auth" href="account">Log In / Sign UP</a>
+  </header>
+
+  <main class="lgmain">
+    <div class="lgcard adcard">
+      <section class="visual" aria-hidden="true">
+        <svg><use href="#lg-printer"/></svg>
+        <h2>Hall Printing<br>Service</h2>
+        <p class="lgtag">Print Smart, Work Better</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Fast &amp; Reliable Service</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 2 21 5v7c0 5-4 8-9 10-5-2-9-5-9-10V5zM8 12l3 3 5-6"/></svg>Secure &amp; Easy Access</li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5zM5 11v7M10 11v7M14 11v7M19 11v7M3 21h18"/></svg>For FEC Students</li>
+        </ul>
+      </section>
+
+      <div class="formcol adform">
+        <div class="emblem">
+          <svg viewBox="0 0 94 101" role="img" aria-label="Admin emblem">
+            <path d="M47 2 90 14v35q0 34-43 50Q4 83 4 49V14z" fill="#10233f"/>
+            <path d="M47 10 83 20v29q0 28-36 42-36-14-36-42V20z" fill="none" stroke="#d4a93c" stroke-width="3"/>
+            <use href="#lg-printer" x="24" y="24" width="46" height="48" fill="#fff"/>
+          </svg>
+        </div>
+        <h3>Admin Panel</h3>
+        <div class="ornament"><span></span></div>
+        <div class="field">
+          <svg viewBox="0 0 20 24"><path d="M4 10V7a6 6 0 0 1 12 0v3h1q2 0 2 2v9q0 2-2 2H3q-2 0-2-2v-9q0-2 2-2zm3 0h6V7a3 3 0 0 0-6 0zm2 4v5h2v-5z"/></svg>
+          <input type="password" id="pinInput" autocomplete="off" placeholder="Enter Password" aria-label="Admin password" maxlength="40">
+          <button type="button" class="eye" id="adEye" aria-label="Show password"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.5"><path d="M2 12q10-13 20 0-10 13-20 0z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 2l18 20"/></svg></button>
+        </div>
+        <button class="btn-main" id="loginBtn"><svg class="st" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.5"><path d="M2 12h13M10 6l6 6-6 6M14 3h7v18h-7"/></svg>Login</button>
+        <div class="msg" id="loginMsg"></div>
+        <div class="ornament last"><span></span></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="lgfoot">
+    <p>Print your documents in just a few clicks.</p>
+    <span></span>
+    <p>For printing, photocopy or scanning feel free to contact anytime.</p>
+  </footer>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="wrap hidden" id="appView">
+  <div class="drawer-shade" id="drawerShade"></div>
+  <nav class="drawer" id="drawer">
+    <div class="drawer-head">Hall Printing Service<small>অ্যাডমিন</small></div>
+    <button class="tab active" data-tab="summary"><span>📊</span>সারাংশ</button>
+    <button class="tab" data-tab="pending"><span>📄</span>বাকি ফাইল<b class="badge" id="pendBadge">0</b></button>
+    <button class="tab" data-tab="deposits"><span>💰</span>জমা<b class="badge" id="depBadge">0</b></button>
+    <button class="tab" data-tab="customers"><span>👥</span>কাস্টমার</button>
+    <button class="tab" data-tab="passwords"><span>🔑</span>পাসওয়ার্ড</button>
+    <hr>
+    <button class="side-btn" id="logoutBtn"><span>↩️</span>লগ আউট</button>
+  </nav>
+
+  <div class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span></button>
+    <div class="tb-title">
+      <h1>Admin Panel</h1>
+      <div class="upd" id="updTime"></div>
+    </div>
+    <div class="tb-actions">
+      <button class="icon-btn add" id="addBtn">＋ এড</button>
+      <button class="icon-btn" id="refreshBtn">↻ রিফ্রেশ</button>
+    </div>
+  </div>
+
+  <!-- ---- সারাংশ ---- -->
+  <div id="tab-summary">
+    <div class="card shopbar" id="shopBar">
+      <div><b id="shopState"></b><small id="shopHint"></small></div>
+      <button class="btn-open" id="shopBtn"></button>
+    </div>
+    <div class="card">
+      <h3>প্রিন্টের হিসাব (সময় অনুযায়ী)</h3>
+      <div class="seg" id="periodSeg">
+        <button data-p="today" class="active">আজ</button>
+        <button data-p="month">এই মাস</button>
+        <button data-p="all">সর্বমোট</button>
+      </div>
+      <div class="mini-grid" id="periodGrid"></div>
+    </div>
+
+    <div class="card">
+      <h3>কাগজের হিসাব</h3>
+      <div class="bar"><i id="paperBar" style="width:0%"></i></div>
+      <div class="bar-l"><span>প্রিন্ট <b id="pgPrinted">0</b></span><span>বাকি <b id="pgRemain">0</b></span><span>মোট <b id="pgTotal">0</b></span></div>
+    </div>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="card">
+      <h3>খরচের তালিকা</h3>
+      <div id="expList"></div>
+    </div>
+  </div>
+
+  <!-- ---- বাকি ফাইল ---- -->
+  <div id="tab-pending" class="hidden">
+    <div class="sumline" id="pendSum"></div>
+    <div class="sumline" id="printerState"></div>
+    <div id="list-pending"></div>
+  </div>
+
+  <!-- ---- bKash জমা ---- -->
+  <div id="tab-deposits" class="hidden">
+    <div class="sumline">bKash অ্যাপে TrxID ও টাকা মিলিয়ে তারপর "ঠিক আছে" চাপুন</div>
+    <div id="list-deposits"></div>
+  </div>
+
+  <!-- ---- কাস্টমার ---- -->
+  <div id="tab-customers" class="hidden">
+    <div id="custTools">
+    <div style="margin-top:14px;"><input type="search" id="custSearch" placeholder="নাম দিয়ে খুঁজুন…"></div>
+    <div class="chips" id="custChips">
+      <button data-f="all" class="active">সব</button>
+      <button data-f="due">বাকি</button>
+      <button data-f="adv">অগ্রিম</button>
+    </div>
+    <div class="filters">
+      <select id="custSort">
+        <option value="name">নামের ক্রমে (A→Z)</option>
+        <option value="amount">টাকার পরিমাণ (বেশি → কম)</option>
+      </select>
+    </div>
+    <div class="sumline" id="custSum"></div>
+    </div>
+    <div id="list-customers"></div>
+  </div>
+
+  <!-- ---- পাসওয়ার্ড ---- -->
+  <div id="tab-passwords" class="hidden">
+    <div style="margin-top:14px;"><input type="search" id="passSearch" placeholder="নাম বা নম্বর দিয়ে খুঁজুন…"></div>
+    <div class="sumline" id="passSum"></div>
+    <div id="list-passwords"></div>
+  </div>
+</div>
+
+<!-- ============ ফাইল ছাড়া নতুন এন্ট্রি ============ -->
+<div class="modal hidden" id="addModal">
+  <form class="dialog" id="addForm" novalidate>
+    <h3>নতুন এন্ট্রি (ফাইল ছাড়া)</h3>
+
+    <label for="addName">নাম</label>
+    <input type="text" id="addName" autocomplete="off" placeholder="নাম লিখুন">
+    <div class="suggest hidden" id="addSuggest"></div>
+    <div class="hint" id="addNameHint"></div>
+
+    <label for="addType">Print Mode</label>
+    <select id="addType"></select>
+
+    <label for="addPages">পেজ সংখ্যা</label>
+    <input type="text" id="addPages" inputmode="numeric" autocomplete="off" placeholder="0">
+
+    <div class="two">
+      <div>
+        <label for="addBill">বিল কত (৳)</label>
+        <input type="text" id="addBill" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+      <div>
+        <label for="addPaid">কত টাকা দিল (৳)</label>
+        <input type="text" id="addPaid" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+    <div class="hint" id="addCalc"></div>
+
+    <div class="msg" id="addMsg"></div>
+    <div class="pa">
+      <button type="button" class="btn-open" id="addCancel">বাতিল</button>
+      <button type="submit" class="btn-done" id="addSave">সেভ করুন</button>
+    </div>
+  </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/database.js"></script>
+<script src="js/session.js"></script>
+<script src="js/moved.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/statement.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/manual.js"></script>
+<script src="js/passwords.js"></script>
+<script src="js/auth.js"></script>
+</body>
 </html>
